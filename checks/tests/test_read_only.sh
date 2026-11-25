@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Version: 1.4.0 — the signal case starts the script with every signal it sends at its default
+#   action, through the host's zsh, whatever the suite's parent left ignored; the walk's hold ends on
+#   the test's marker and no elapsed time decides its verdict; every case is otherwise unchanged
 # Version: 1.3.0 — adds the case that the walk's folder pass applies the image judge beside the
 #   bridge-operations judge, and that the walk decides a Markdown file by matching FileView::Markdown
 #   and never by a file extension; every existing case is unchanged
@@ -247,12 +250,16 @@ actionable_signals() {
   done
 }
 
-# Starts the script on fixture $2 with the stub folder $1 on PATH, in its own process group (job
-# control on): a background job without it inherits INT and QUIT ignored, and a script cannot act on
-# a signal it started ignoring. Sets SCRIPT_PID. stdout and stderr go to files.
+# Starts the script on fixture $2 with the stub folder $1 on PATH. A script cannot act on a signal it
+# started ignoring, and bash cannot reset a signal ignored on entry, so the script is started through
+# the host's zsh, which can: it sets every signal actionable_signals lists back to its default action
+# and then execs the script. The script therefore begins with each of them at its default, whatever
+# the suite's parent left ignored. zsh execs it, so SCRIPT_PID is the script itself, and job control
+# (set -m) keeps it in its own process group. Sets SCRIPT_PID. stdout and stderr go to files.
 start_script() {
   set -m
-  PATH="$1:$PATH" "$READ_ONLY_SH" "$2" > "$WORK/sig-out" 2> "$WORK/sig-err" &
+  PATH="$1:$PATH" zsh -f -c "trap - $(actionable_signals | tr '\n' ' '); exec \"\$@\"" zsh \
+    "$READ_ONLY_SH" "$2" > "$WORK/sig-out" 2> "$WORK/sig-err" &
   SCRIPT_PID=$!
   set +m
 }
@@ -317,7 +324,8 @@ run_signal_scene() {
       make_tool_shim "$stubs" tar "touch \"$ready\"; sleep 30; exec \"\$REAL\" \"\$@\""
       ;;
     walk)
-      make_cargo_stub "$stubs" "touch \"\$last/.git/index.lock\"; touch \"$ready\"; sleep 3
+      make_cargo_stub "$stubs" "touch \"\$last/.git/index.lock\"; touch \"$ready\"; waited=0
+while [ ! -e \"$go\" ] && [ \$waited -lt 200 ]; do sleep 0.1; waited=\$((waited + 1)); done
 touch \"\$last/.git/late-write\"; echo 1"
       ;;
     teardown)
@@ -352,7 +360,13 @@ exec \"\$REAL\" \"\$@\""
       : > "$go"
       ;;
   esac
-  wait_for_script || { fail "$boundary/$sig: the run did not end within the watchdog"; return 1; }
+  wait_for_script_result=0
+  wait_for_script || wait_for_script_result=1
+  # The walk's hold ends on this marker, written once the run has ended (or the watchdog gave up), so
+  # no elapsed time decides the walk's verdict: a child the script stopped was stopped while it held,
+  # and a child it left running writes .git/late-write within a tick of the release.
+  [ "$boundary" != walk ] || : > "$go"
+  [ "$wait_for_script_result" -eq 0 ] || { fail "$boundary/$sig: the run did not end within the watchdog"; return 1; }
 
   [ "$STATUS" -ne 0 ] || { fail "$boundary/$sig: exit 0 after the signal. stdout: $OUT"; return 1; }
   case "$OUT" in
@@ -360,7 +374,8 @@ exec \"\$REAL\" \"\$@\""
   esac
   expect_signalled_scene || return 1
   if [ "$sig" = TERM ]; then
-    # A child the run left running would write after the run ended: wait for it, and look again.
+    # A child the run left running would write after the run ended: settle, then look again. The sleep
+    # is a settle before a read that proves an absence, not a wait for an event.
     sleep 4
     expect_signalled_scene || return 1
   fi
@@ -1119,7 +1134,7 @@ test_the_existing_judge_cases_stay() {
 
 # --- the runner ---
 
-for tool in cargo git tar shasum; do
+for tool in cargo git tar shasum zsh; do
   if ! command -v "$tool" > /dev/null 2>&1; then
     echo "test_read_only.sh: a prerequisite is absent: $tool — install it; the suite does not skip" >&2
     exit 1
