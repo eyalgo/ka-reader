@@ -26,8 +26,8 @@
 #
 # USAGE
 #   checks/tests/test_read_only.sh
-#   A missing prerequisite (cargo, git, tar, shasum) FAILS the suite with a stated message and runs
-#   no case: a skip would let CI conclude green having proved nothing.
+#   A missing prerequisite (cargo, git, tar, shasum, zsh) FAILS the suite with a stated message and
+#   runs no case: a skip would let CI conclude green having proved nothing.
 #
 # WHY NO `set -e`
 #   A case that fails must not end the run before the remaining cases report. Each case returns its
