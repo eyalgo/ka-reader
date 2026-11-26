@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Version: 1.4.0 — the signal case starts the script with every signal it sends at its default
-#   action, through the host's zsh, whatever the suite's parent left ignored; the walk's hold ends on
-#   the test's marker and no elapsed time decides its verdict; every case is otherwise unchanged
+#   action, through the host's zsh, whatever the suite's parent left ignored; the walk's hold ends
+#   on the test's marker and no elapsed time decides its verdict; every case is otherwise unchanged
 # Version: 1.3.0 — adds the case that the walk's folder pass applies the image judge beside the
 #   bridge-operations judge, and that the walk decides a Markdown file by matching FileView::Markdown
 #   and never by a file extension; every existing case is unchanged
@@ -250,10 +250,10 @@ actionable_signals() {
   done
 }
 
-# Starts the script on fixture $2 with the stub folder $1 on PATH. A script cannot act on a signal it
-# started ignoring, and bash cannot reset a signal ignored on entry, so the script is started through
-# the host's zsh, which can: it sets every signal actionable_signals lists back to its default action
-# and then execs the script. The script therefore begins with each of them at its default, whatever
+# Starts the script on fixture $2 with the stub folder $1 on PATH. A script cannot act on a signal
+# it started ignoring, and bash cannot reset a signal ignored on entry, so the script is started
+# through the host's zsh, which can: it sets every signal actionable_signals lists back to its
+# default action and execs the script, which therefore begins with each at its default, whatever
 # the suite's parent left ignored. zsh execs it, so SCRIPT_PID is the script itself, and job control
 # (set -m) keeps it in its own process group. Sets SCRIPT_PID. stdout and stderr go to files.
 start_script() {
@@ -362,9 +362,9 @@ exec \"\$REAL\" \"\$@\""
   esac
   wait_for_script_result=0
   wait_for_script || wait_for_script_result=1
-  # The walk's hold ends on this marker, written once the run has ended (or the watchdog gave up), so
-  # no elapsed time decides the walk's verdict: a child the script stopped was stopped while it held,
-  # and a child it left running writes .git/late-write within a tick of the release.
+  # The walk's hold ends on this marker, written once the run has ended (or the watchdog gave up),
+  # so no elapsed time decides the walk's verdict: a child the script stopped was stopped while it
+  # held, and a child it left running writes .git/late-write within a tick of the release.
   [ "$boundary" != walk ] || : > "$go"
   [ "$wait_for_script_result" -eq 0 ] || { fail "$boundary/$sig: the run did not end within the watchdog"; return 1; }
 
@@ -374,8 +374,8 @@ exec \"\$REAL\" \"\$@\""
   esac
   expect_signalled_scene || return 1
   if [ "$sig" = TERM ]; then
-    # A child the run left running would write after the run ended: settle, then look again. The sleep
-    # is a settle before a read that proves an absence, not a wait for an event.
+    # A child the run left running would write after the run ended: settle, then look again. The
+    # sleep is a settle before a read that proves an absence, not a wait for an event.
     sleep 4
     expect_signalled_scene || return 1
   fi
