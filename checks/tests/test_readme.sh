@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version: 1.2.8 — the pinned gate list names the Swift format check, directly before "Build KA-Reader.app"
 # Version: 1.2.7 — the pinned gate list names the README badge check, directly before "README badge check suite"
 # Version: 1.2.6 — the pinned gate list names the README badge check suite, directly after "README picture check suite"
 # Version: 1.2.5 — the pinned gate list names the README picture check, directly before "README picture check suite"
@@ -516,6 +517,7 @@ run_step '"'"'Secret scan suite'"'"' '"'"'checks/tests/test_secret_scan.sh'"'"'
 run_step '"'"'Secret scan'"'"' '"'"'checks/secret-scan.sh gitleaks git'"'"'
 run_step '"'"'Build the workspace'"'"' '"'"'cargo build --workspace --locked'"'"'
 run_step '"'"'Planted secret suite'"'"' '"'"'checks/tests/test_secret_scan_planted.sh'"'"'
+run_step '"'"'Swift format check'"'"' '"'"'cd ka-reader-mac && test ! -e Packages && swift format lint --strict --parallel --recursive .'"'"'
 run_step '"'"'Build KA-Reader.app'"'"' '"'"'ka-reader-mac/assemble.sh'"'"'
 run_step '"'"'Test gate'"'"' '"'"'cargo test --workspace --locked && swift test --package-path ka-reader-mac --skip "^ShellTests\.GitViewMemoryBoundTests/"'"'"'
 run_step '"'"'Git view memory bound'"'"' '"'"'checks/git-view-memory.sh'"'"'
