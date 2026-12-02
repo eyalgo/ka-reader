@@ -2,7 +2,8 @@
 
 **Status:** Settled
 **Owner:** Principal Architect
-**Version:** 105 — Fold cycle-96 § 3.1, the close: QC-64 names a fatal step of `checks/gate.sh` that runs the Swift packet's format gate as written — `test ! -e Packages && swift format lint --strict --parallel --recursive .` with `ka-reader-mac` as its working directory — before *Build KA-Reader.app*, lint only, landing with the tree passing it; its tail names the step, and until the step is in the script `development-design` reading the entry is its gate. § 9's Swift bullet states that the gate is held at the change, § 10's QC-64 row adds the step, and RN-7 gets a dated note that the rule stays the packet's. No ADR changes. The companion is removed; Status is Settled — RN-115.
+**Version:** 106 — Fold cycle-97 § 3.1, the close: the format step is in the script, so the three sentences that held it at `development-design` until it was are kept as dated readings, true until `ka-reader@c76574b`. QC-64's tail pins the step at `checks/gate.sh:L112` and names `test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build` in `checks/tests/test_vm_refusal.sh` as what holds its command and its place; § 9's Swift bullet names the same case; § 10's QC-64 row adds the case and leaves `development-design` on `ci.yml`'s *nothing else* half alone. No obligation and no record changes. The companion is removed; Status is Settled — RN-116.
+Version 105 — Fold cycle-96 § 3.1, the close: QC-64 names a fatal step of `checks/gate.sh` that runs the Swift packet's format gate as written — `test ! -e Packages && swift format lint --strict --parallel --recursive .` with `ka-reader-mac` as its working directory — before *Build KA-Reader.app*, lint only, landing with the tree passing it; its tail names the step, and until the step is in the script `development-design` reading the entry is its gate. § 9's Swift bullet states that the gate is held at the change, § 10's QC-64 row adds the step, and RN-7 gets a dated note that the rule stays the packet's. No ADR changes. The companion is removed; Status is Settled — RN-115.
 Version 104 — Fold cycle-95 § 3.1, the close: QC-70's *verified by* pins its read-only and offline-page locators at `ka-reader@11eeec1` — each one its case's `expect_status 2` line, `test_read_only.sh` `:L561` and `:L574`, `test_offline_page.sh` `:L327` and `:L332` — with `:L546` and `:L559` kept as the dated reading at `ka-reader@be1d368`, and every case name kept. § 10's QC-70 row is unchanged. No obligation and no record changes. The companion is removed; Status is Settled — RN-114.
 Version 103 — Fold cycle-94 § 3.1, the close: § 9's suites bullet is re-measured at `ka-reader@35d5e02` — thirty-three suites, `checks/gate.sh` 1.27.0, every locator re-pinned, `test_readme_badge.sh` (`:L210`) joining with its pairing to `checks/readme-badge.sh`, the thirty-two at `3463d17` kept as a dated reading, "Four of the thirty-two" and "all thirty-two" moving to thirty-three, the `test_assemble.sh` comment locator re-pinned to `:L130`. No obligation and no record changes. The companion is removed; Status is Settled — RN-113.
 Version 102 — Fold cycle-93 §§ 3.1–3.4, the close: § 9's suites bullet is re-measured at `ka-reader@3463d17` — thirty-two suites, `checks/gate.sh` 1.24.0, every locator re-pinned, the thirty at `21f611f` kept as a dated reading, "Four of the thirty-two" and "all thirty-two" moving with it; QC-65's set names `checks/readme-capture.sh`, the README picture's capture, beside the two scene helpers, its suite outside the set and its refusal case in its own suite with no twin in the refusal suite; QC-14's list names the window probe and is whole at four programs, re-pinned at one commit; RN-22's README locator is pinned at the v11 commit it was true at, with a dated note that both items it called owed have landed and today's sentences cited by section; § 10's QC-65 row follows. No obligation and no record changes. The companion is removed; Status is Settled — RN-112.
@@ -2636,15 +2637,23 @@ answer at `docs/trail/architecture/cycle-51.md` § 3.2 — RN-69)*.
   finding, so a change that brings a formatting or rule violation into `ka-reader-mac` turns the
   gate red (every change); `grep -nF 'swift format lint --strict --parallel --recursive .'
   checks/gate.sh` prints the step's line, and its working directory and its place before *Build
-  KA-Reader.app* are read off the script (the tree). Until the step is in the script no command
-  holds that sentence, and `development-design` reading this entry is its gate, by the header's
-  rule on when a rule becomes executable *(added at v105 — RN-115)* *(traces to: SDD § 4 C-I3 — "The promises are proved on
+  KA-Reader.app* are read off the script (the tree): the step is `checks/gate.sh:L112` at
+  `ka-reader@c76574b`. Its exact command, which carries its working directory, and its place after
+  *Toolchain* and before *Build KA-Reader.app* are held by
+  `test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build` in
+  `checks/tests/test_vm_refusal.sh` (`:L326` at `ka-reader@c76574b`; the gate's `VM refusal suite`
+  step, layer 6, every change), which goes red when the step is removed, gains `--in-place` or
+  `|| true`, runs from the product root, or leaves that place *(added at v105 — RN-115; through
+  v105 "Until the step is in the script no command holds that sentence, and `development-design`
+  reading this entry is its gate, by the header's rule on when a rule becomes executable", true
+  until `ka-reader@c76574b`, where the step and its case landed — RN-116)* *(traces to: SDD § 4 C-I3 — "The promises are proved on
   every build", and its *Violated by*, "a build that skips a script"; ADR-0010; ADR-0012 § Decision
   — "a gate that cannot go red has not run"; the owner's answer at
   `docs/trail/architecture/cycle-49.md` § 3.1, requirements 1 and 4 — RN-67; the owner's seat's
   answer at `docs/trail/architecture/cycle-51.md` § 3.2 — RN-69; for the format step, `languages/swift/quality_gates.md` § The gates and
   § Format and lint, and the stand-in answer in the owner's seat at
-  `docs/trail/architecture/cycle-96.md` § 3.1 — RN-115)*
+  `docs/trail/architecture/cycle-96.md` § 3.1 — RN-115; for the case that holds the step, the
+  stand-in answer in the owner's seat at `docs/trail/architecture/cycle-97.md` § 3.1 — RN-116)*
 - **QC-65:** The steps that launch the bundle or read the running machine's home run only in a macOS
   virtual machine. They never run on a physical Mac, the owner's included, and never under the gate
   tool's owner's-Mac option. Today they are `checks/bundle.sh` and its suite, `checks/renderer.sh`
@@ -3753,8 +3762,12 @@ left with `ka-reader-ui` at `ka-reader@0aca57e` (RN-22; RN-25).
   pass under both, or the difference is measured and recorded there.
   — *verified by:* `swift test --package-path ka-reader-mac` after `ka-reader-mac/assemble.sh` (the
   runner, every change; the runner paragraph above); the format step QC-64 names, `swift format lint
-  --strict` in `ka-reader-mac` (every change, from the change that puts it in `checks/gate.sh`;
-  `development-design` reading this bullet until then — RN-115); `checks/no-network.sh` (the dependency gate's
+  --strict` in `ka-reader-mac` (every change, through `checks/gate.sh`, `:L112` at
+  `ka-reader@c76574b`), its command and its place held by
+  `test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build` in
+  `checks/tests/test_vm_refusal.sh` (the gate's `VM refusal suite` step, every change) *(through v105
+  "from the change that puts it in `checks/gate.sh`; `development-design` reading this bullet until
+  then — RN-115", true until `ka-reader@c76574b` — RN-116)*; `checks/no-network.sh` (the dependency gate's
   `dependencies`, `url` and `type == "system"` conditions, every change), with its suite
   `checks/tests/test_no_network.sh`, whose `test_system_target_fails` goes red when the
   system-target refusal is dropped; review at `development-design` on any change to
@@ -3936,7 +3949,7 @@ is stated once, in § 8 *(added at v56, on the owner's answer at `docs/trail/arc
 | QC-59 | priced contract against its major's pin | `checks/contract.sh <tag>` | the release | release, from `v1.0.0` |
 | QC-60 | own-state read across versions; unreadable state discarded whole | `checks/own-state.sh --from <previous-tag>` (suite `test_own_state.sh`); layer-1 unit test on the own-state reader with an unreadable fixture, as QC-60 states | the release; the change | release; `development-implementation` (the unit test) |
 | QC-61 | logging facade and its implementation | `checks/no-network.sh` (suite `test_no_network.sh`); `checks/structure.sh` (suite `test_structure.sh`) | the tree; the change | CI build; `development-implementation` (the structure pair) |
-| QC-64 | every rule of `ci.yml` held by one script, run at the change; `ci.yml` holds none of its own; `release.yml`'s step set held at the change; the Swift packet's format gate a step of the script, in `ka-reader-mac`, before the build | the card's test command through the gate tool; `grep -nE '^[[:space:]]+run:' .github/workflows/ci.yml`; the suites loop over `checks/gate.sh`; `checks/tests/test_vm_refusal.sh` — `test_every_toplevel_suite_is_an_entire_fatal_step`, `test_moved_steps_are_single_line_commands_in_order`; `checks/release-shape.sh .github/workflows/release.yml` and `checks/tests/test_release_shape.sh`; the format step, `test ! -e Packages && swift format lint --strict --parallel --recursive .` in `ka-reader-mac`, and `grep -nF 'swift format lint --strict --parallel --recursive .' checks/gate.sh` | the change; the tree | `development-implementation`; `development-design` reading the entry (`ci.yml`'s *nothing else* half; the format step, until it is in the script) |
+| QC-64 | every rule of `ci.yml` held by one script, run at the change; `ci.yml` holds none of its own; `release.yml`'s step set held at the change; the Swift packet's format gate a step of the script, in `ka-reader-mac`, before the build | the card's test command through the gate tool; `grep -nE '^[[:space:]]+run:' .github/workflows/ci.yml`; the suites loop over `checks/gate.sh`; `checks/tests/test_vm_refusal.sh` — `test_every_toplevel_suite_is_an_entire_fatal_step`, `test_moved_steps_are_single_line_commands_in_order`, `test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build`; `checks/release-shape.sh .github/workflows/release.yml` and `checks/tests/test_release_shape.sh`; the format step, `test ! -e Packages && swift format lint --strict --parallel --recursive .` in `ka-reader-mac`, and `grep -nF 'swift format lint --strict --parallel --recursive .' checks/gate.sh` | the change; the tree | `development-implementation`; `development-design` reading the entry (`ci.yml`'s *nothing else* half) |
 | QC-65 | the launching and home-reading steps refuse outside a virtual machine | the refusal case in each guarded script's suite, and the two guarded suites' cases in `checks/tests/test_vm_refusal.sh`, the tree-scene helper's case in `checks/tests/test_tree_scene.sh` and in `checks/tests/test_vm_refusal.sh`, the Git beta scene helper's case in `checks/tests/test_git_beta_scene.sh` and in `checks/tests/test_vm_refusal.sh`, the README picture capture's case in `checks/tests/test_readme_capture.sh`; the gate tool's `Environment:` line | the change | `development-implementation` |
 | QC-67 | a check script's own environment reads are bounds or seams, and none reaches a gate run; every suite launches its script under a `PATH` it built; no suite runs or looks up the host's `git`, `tar` or `cargo` | a case in a gate suite setting each listed variable to a sabotaging value; a scan of `checks/*.sh` for a script's own environment reads — neither in the tree at `ka-reader@2529a42`; a scan of the launch lines under `checks/tests/`; a scan of `checks/tests/` for a run or a lookup of the host's `git`, `tar` or `cargo` — neither in the tree at `ka-reader@528c152` | the change; the tree | `development-design` reading the entry until each lands |
 | QC-68 | the containment port's one implementation, one fake and one contract suite | `cargo test --locked -p ka-reader-core --test containment`, against `FolderContainment` and `SeededContainment` (layer 2); `grep -rnE '^[[:space:]]*impl ContainmentCheck for' crates` printing the two alone; the two manifest greps QC-68 names | the change; the tree | `development-implementation` (the suite, through the gate's *Test gate*); `development-design` when a change touches the port (the greps) |
@@ -10342,3 +10355,48 @@ of the trait-collaborator line, and the read seam until it is built), QC-13 (the
   each last changed at or before `ka-reader@bffd5fe`. Their status lines read as in the header, so the
   `Inputs read:` line stands. `docs/trail/architecture/cycle-96.md` holds the answered companion
   whole. Nothing is left open, so the companion is removed and `Status:` stays Settled.
+- **RN-116:** *(v106 — the cycle-97 fold, § 3.1, and the close)* The stand-in answer in the owner's
+  seat at `docs/trail/architecture/cycle-97.md` § 3.1, committed 2026-12-02 (`ka-reader@2ea9ddc`),
+  authorizes every change here; its reasoning is `docs/trail/architecture/self_answer-102.md`, and it
+  is cited as the stand-in's, not the owner's. The PM raised the item on 2026-12-02: three sentences
+  of v105 held the Swift format step at `development-design` "until it is in the script", and the
+  step is in the script from `ka-reader@c76574b`. The answer is a correction the NFDR owed that
+  merge, not a widening.
+
+  **§ 3.1 → QC-64's tail, § 9's Swift bullet, § 10's QC-64 row.** Taken as written. QC-64's tail
+  pins the step at `checks/gate.sh:L112` and names the case that holds its command and its place,
+  beside the grep; the replaced sentence stays as a dated reading, through v105, true until
+  `ka-reader@c76574b`. § 9's Swift bullet names the gate and the same case in place of "from the
+  change that puts it in `checks/gate.sh`; `development-design` reading this bullet until then",
+  kept the same way. § 10's QC-64 row adds the case to its command column and drops "the format
+  step, until it is in the script" from its gate column, so `development-design` stays the gate on
+  `ci.yml`'s *nothing else* half alone; the map is a projection and carries no dated reading, so
+  this note is the row's record. The interim gate always rested on the header's rule on when a rule
+  becomes executable; with the step and its case in the tree, the entry is class 1 throughout.
+
+  **Locators read.** At `ka-reader@c76574b`, `checks/gate.sh` is version 1.28.0 (`:L2`) with 65
+  `run_step` lines; `:L112` is `run_step 'Swift format check' 'cd ka-reader-mac && test ! -e
+  Packages && swift format lint --strict --parallel --recursive .'`, with its comment at
+  `:L101-L111`, after *Planted secret suite* and directly before *Build KA-Reader.app*;
+  `:L232` runs `checks/tests/test_vm_refusal.sh` as the *VM refusal suite* step.
+  `checks/tests/test_vm_refusal.sh` is version 1.5.0; `:L326` opens
+  `test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build`, which asserts
+  the step's whole command through `assert_gate_step_runs_exactly`, that *Toolchain* is the first
+  step, and that the step comes after *Toolchain* and before *Build KA-Reader.app*.
+  `checks/tests/test_readme.sh` (1.2.8) pins the step in the README's gate list at `:L520`.
+  `git diff --stat c76574b 2ea9ddc -- checks ka-reader-mac crates .github` prints nothing, so the
+  pinned reading is also the reading at the fold. This run did not rerun the format command or the
+  gate; the item reports the whole gate passing in the macOS guest at `ka-reader@48ed683`, and the
+  answer rests on the step being a fatal gate step, not on that run, so § 9's *Toolchain* clause is
+  owed nothing.
+
+  **Limits.** No ADR is written or restatused, so the index is unchanged: re-pointing a verification
+  tail at the check that now exists involves no trade-off, so it clears none of the three gates. No
+  `QC` is added, renumbered or reused, and no obligation changes. No product test ran: nothing under
+  `crates/`, `checks/` or `ka-reader-mac/` is changed by this fold. Since the v105 fold one
+  definition document changed: the SDD moved to version 93 at `ka-reader@e3c7a39`, re-pinning § 3's
+  `read-only-harness` row and its gate locators at `ka-reader@c76574b`, still Settled; nothing this
+  fold or any entry traces to moved with it, so the `Inputs read:` line stands. The item's *Tracked
+  by* line names a journey seed; this document does not cite it.
+  `docs/trail/architecture/cycle-97.md` holds the answered companion whole. Nothing is left open, so
+  the companion is removed and `Status:` stays Settled.
