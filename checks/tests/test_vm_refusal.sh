@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version: 1.5.0 — the Swift format check's place in the gate joins the cases
 # Version: 1.4.0 — the Git beta walk suite's place in the gate joins the cases
 # Version: 1.3.0 — the Git beta scene helper's refusal and its gate place join the cases
 # Version: 1.2.0 — the tree-scene helper's refusal joins the cases
@@ -58,6 +59,7 @@ test_moved_steps_are_single_line_commands_in_order
 test_every_toplevel_suite_is_an_entire_fatal_step
 test_the_gate_runs_the_git_beta_scene_suite_as_a_fatal_step_before_the_real_launch
 test_the_gate_runs_the_git_beta_walk_suite_as_a_fatal_step_before_the_real_launch
+test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build
 test_no_conditional_or_nonfatal_step
 test_every_runner_names_macos_26
 "
@@ -316,6 +318,26 @@ test_the_gate_runs_the_git_beta_walk_suite_as_a_fatal_step_before_the_real_launc
     || fail "in checks/gate.sh, \"Git beta walk suite\" does not come after \"Git beta scene helper suite\"" || return 1
   [ "$git_beta_walk" -lt "$launch" ] \
     || fail "in checks/gate.sh, \"Git beta walk suite\" does not come before \"Launch the built bundle\""
+}
+
+# CP-1409, CP-1410, CP-1411, CP-1413, CP-1414 (QC-64): the Swift format check is one fatal step of
+# the gate, running the packet's format command inside ka-reader-mac, lint only, after the toolchain
+# print and before the app build, the first step that compiles Swift.
+test_the_gate_runs_the_swift_format_check_as_a_fatal_step_before_the_app_build() {
+  read_gate_steps || return 1
+  assert_gate_step_runs_exactly "Swift format check" "cd ka-reader-mac && test ! -e Packages && swift format lint --strict --parallel --recursive ." || return 1
+
+  names="$(printf '%s\n' "$steps" | awk -F'\t' '{ print $1 }')"
+  position() { printf '%s\n' "$names" | grep -n -x -F "$1" | head -1 | cut -d: -f1; }
+  toolchain="$(position "Toolchain")"
+  format_check="$(position "Swift format check")"
+  app_build="$(position "Build KA-Reader.app")"
+  [ "$toolchain" = 1 ] \
+    || fail "in checks/gate.sh, \"Toolchain\" is not the first step" || return 1
+  [ "$toolchain" -lt "$format_check" ] \
+    || fail "in checks/gate.sh, \"Swift format check\" does not come after \"Toolchain\"" || return 1
+  [ "$format_check" -lt "$app_build" ] \
+    || fail "in checks/gate.sh, \"Swift format check\" does not come before \"Build KA-Reader.app\""
 }
 
 # CP-803: no step is conditional and none may fail without failing the run.

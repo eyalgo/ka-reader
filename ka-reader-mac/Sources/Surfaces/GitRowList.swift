@@ -70,8 +70,10 @@ package final class GitRowList: NSView {
     /// The realized row whose letter holds `point`, given in `host`'s coordinates: its index and its
     /// letter.
     func letter(at point: NSPoint, in host: NSView) -> (index: Int, letter: NSTextField)? {
-        realized.first { $0.value.letter.bounds.contains($0.value.letter.convert(point, from: host)) }
-            .map { ($0.key, $0.value.letter) }
+        realized.first {
+            $0.value.letter.bounds.contains($0.value.letter.convert(point, from: host))
+        }
+        .map { ($0.key, $0.value.letter) }
     }
 
     /// Realizes the rows that meet the visible rect and lets go of the rest. Called by the Git view

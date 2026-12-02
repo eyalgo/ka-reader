@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version: 1.28.0 — "Swift format check" joins the list, directly before "Build KA-Reader.app"
 # Version: 1.27.0 — "README badge check" joins the list, directly before "README badge check suite"
 # Version: 1.26.0 — "README badge check suite" joins the list, directly after "README picture check suite"
 # Version: 1.25.0 — "README picture check" joins the list, directly before "README picture check suite"
@@ -97,6 +98,18 @@ run_step 'Build the workspace' 'cargo build --workspace --locked'
 # checked as "Secret scan" fetches it: once over a disposable repository with a clean commit, which
 # must pass, and once after a commit that adds a secret-shaped string, which must turn the scan red.
 run_step 'Planted secret suite' 'checks/tests/test_secret_scan_planted.sh'
+# "Swift format check" comes after "Toolchain", which prints the Swift whose swift-format it runs,
+# and before "Build KA-Reader.app", the first step that compiles Swift: formatting is checked before
+# the compiler runs, because a reformatting diff mixed into a type fix hides the fix
+# (docs/nfdr.md QC-64). The step lints and never rewrites, so it carries no --in-place: the gate
+# does not write into the tree it checks. It runs inside ka-reader-mac and lints ".", never a path
+# given from the product root: swift-format has no --package-path, and a path it cannot find lints
+# nothing and exits 0. While ka-reader-mac/Packages exists, the step fails with no finding printed,
+# because that is where `swift package edit` puts a dependency's code, which "." would lint.
+# `swift format --in-place --parallel --recursive .`, run in ka-reader-mac, fixes the findings that
+# are formatting. A finding it leaves is fixed by hand, or the rule is changed in
+# ka-reader-mac/.swift-format, where the change shows (docs/nfdr.md § 9).
+run_step 'Swift format check' 'cd ka-reader-mac && test ! -e Packages && swift format lint --strict --parallel --recursive .'
 # The app build comes before "Test gate": it writes the bridge artifact the Swift package links,
 # which a fresh checkout does not have, so "Test gate" cannot run before it.
 run_step 'Build KA-Reader.app' 'ka-reader-mac/assemble.sh'
