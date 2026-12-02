@@ -2,7 +2,8 @@
 
 **Status:** Settled
 **Owner:** Principal Architect
-**Version:** 103 — Fold cycle-94 § 3.1, the close: § 9's suites bullet is re-measured at `ka-reader@35d5e02` — thirty-three suites, `checks/gate.sh` 1.27.0, every locator re-pinned, `test_readme_badge.sh` (`:L210`) joining with its pairing to `checks/readme-badge.sh`, the thirty-two at `3463d17` kept as a dated reading, "Four of the thirty-two" and "all thirty-two" moving to thirty-three, the `test_assemble.sh` comment locator re-pinned to `:L130`. No obligation and no record changes. The companion is removed; Status is Settled — RN-113.
+**Version:** 104 — Fold cycle-95 § 3.1, the close: QC-70's *verified by* pins its read-only and offline-page locators at `ka-reader@11eeec1` — each one its case's `expect_status 2` line, `test_read_only.sh` `:L561` and `:L574`, `test_offline_page.sh` `:L327` and `:L332` — with `:L546` and `:L559` kept as the dated reading at `ka-reader@be1d368`, and every case name kept. § 10's QC-70 row is unchanged. No obligation and no record changes. The companion is removed; Status is Settled — RN-114.
+Version 103 — Fold cycle-94 § 3.1, the close: § 9's suites bullet is re-measured at `ka-reader@35d5e02` — thirty-three suites, `checks/gate.sh` 1.27.0, every locator re-pinned, `test_readme_badge.sh` (`:L210`) joining with its pairing to `checks/readme-badge.sh`, the thirty-two at `3463d17` kept as a dated reading, "Four of the thirty-two" and "all thirty-two" moving to thirty-three, the `test_assemble.sh` comment locator re-pinned to `:L130`. No obligation and no record changes. The companion is removed; Status is Settled — RN-113.
 Version 102 — Fold cycle-93 §§ 3.1–3.4, the close: § 9's suites bullet is re-measured at `ka-reader@3463d17` — thirty-two suites, `checks/gate.sh` 1.24.0, every locator re-pinned, the thirty at `21f611f` kept as a dated reading, "Four of the thirty-two" and "all thirty-two" moving with it; QC-65's set names `checks/readme-capture.sh`, the README picture's capture, beside the two scene helpers, its suite outside the set and its refusal case in its own suite with no twin in the refusal suite; QC-14's list names the window probe and is whole at four programs, re-pinned at one commit; RN-22's README locator is pinned at the v11 commit it was true at, with a dated note that both items it called owed have landed and today's sentences cited by section; § 10's QC-65 row follows. No obligation and no record changes. The companion is removed; Status is Settled — RN-112.
 Version 101 — Fold cycle-92 § 2.1, the close: § 5 names the Git view's memory ceiling beside QC-45 as a dated reading and not a rule — it points at `GitViewMemoryBoundTests.swift:L18` (`riseBound`) and `checks/gate.sh:L104`, quotes 154,000,000 bytes as the constant at `ka-reader@21f611f`, says why the figure sits outside QC-45's three named kinds of number, and names a later suite's figure as an uncovered case for QC-45's review; § 5 still asserts no number of its own. No obligation and no record changes. The companion is removed; Status is Settled — RN-111.
 Version 100 — Fold cycle-91 §§ 3.1–3.2: § 8 quotes the test gate as `checks/gate.sh` 1.22.0 holds it at `ka-reader@21f611f` — its `swift test` skips `ShellTests.GitViewMemoryBoundTests` — and names the *Git view memory bound* step and its suite after it, with the unskipped command and the `f25fdbb` locators kept as a dated reading; § 9's runner paragraph states that each case of that suite runs alone, in a `swift test` of its own; § 9's suites bullet is re-measured at `ka-reader@21f611f` — thirty suites, every locator re-pinned, the twenty-nine at `03bb989` kept as a dated reading. No obligation and no record changes. One choice awaits the owner — § 2.1, § 5's silence on the Git view's memory ceiling — so Status is Draft — RN-110.
@@ -2934,10 +2935,13 @@ answer at `docs/trail/architecture/cycle-51.md` § 3.2 — RN-69)*.
   checked. A failed comparison is a precondition that failed, so the fix ends 1, never 0; how the
   script tells `diff`'s 1 from its 2 is the delivery tier's.
   — *verified by:* where a script refuses a wrong invocation today, its suite asserts the 2
-  (layer 6), each suite a step of `checks/gate.sh` (§ 9): `checks/tests/test_read_only.sh` —
-  `test_no_argument_is_a_usage_error` (`:L546`) and `test_extra_argument_is_a_usage_error`
-  (`:L559`) — and `checks/tests/test_offline_page.sh` —
-  `test_no_argument_and_two_arguments_print_usage_and_exit_two` (`:L327`, `:L332`) — and
+  (layer 6), each suite a step of `checks/gate.sh` (§ 9), and each read-only and offline-page
+  locator below is a case's `expect_status 2` line: `checks/tests/test_read_only.sh` —
+  `test_no_argument_is_a_usage_error` (`:L561` at `ka-reader@11eeec1` — RN-114; `:L546` at
+  `ka-reader@be1d368`) and `test_extra_argument_is_a_usage_error` (`:L574` at `ka-reader@11eeec1`
+  — RN-114; `:L559` at `ka-reader@be1d368`) — and `checks/tests/test_offline_page.sh` —
+  `test_no_argument_and_two_arguments_print_usage_and_exit_two` (`:L327`, `:L332` at
+  `ka-reader@11eeec1` — RN-114) — and
   `checks/tests/test_notices.sh` — `test_wrong_argument_count_is_a_usage_error` (`:L264` at
   `ka-reader@06e4a34`; added at v89 — RN-99). The rest is a
   review gate, and it is one because no command can check it: a new script's statuses cannot be
@@ -10205,3 +10209,41 @@ of the trait-collaborator line, and the read seam until it is built), QC-13 (the
   in the header, so the `Inputs read:` line stands. `docs/trail/architecture/cycle-94.md` holds the
   answered companion whole. Nothing is left open, so the companion is removed and `Status:` stays
   Settled.
+
+- **RN-114:** *(v104 — the cycle-95 fold, § 3.1, and the close)* The stand-in answer in the owner's
+  seat at `docs/trail/architecture/cycle-95.md` § 3.1, committed 2026-12-02 (`ka-reader@fc5b0ad`),
+  authorizes every change here; its reasoning is `docs/trail/architecture/self_answer-100.md`, and it
+  is cited as the stand-in's, not the owner's. The PM raised the item on 2026-12-02: QC-70's two
+  read-only locators carried no commit and no longer landed where they said. The answer is a
+  correction the NFDR owed the suite's last edit, not a widening.
+
+  **§ 3.1 → QC-70's *verified by*.** Taken as written, which overrides the item's suggested
+  case-opening lines. The locators always marked each case's `expect_status 2` line, not where the
+  case opens, so they move to `test_read_only.sh` `:L561` and `:L574`, pinned at
+  `ka-reader@11eeec1`. `:L546` and `:L559` are kept as the dated reading at `ka-reader@be1d368`, the
+  v85 fold that wrote them. The offline-page pair, `test_offline_page.sh` `:L327` and `:L332`, was
+  unpinned too and is still true, so it is pinned at the same commit. The entry now says what these
+  locators mark, so the next reader does not take them for case openings. Every case name is kept.
+  § 10's QC-70 row names cases, not lines, so it is unchanged.
+
+  **Locators read.** At `ka-reader@11eeec1`, `checks/tests/test_read_only.sh:L561` and `:L574` read
+  `expect_status 2 || return 1`, inside `test_no_argument_is_a_usage_error` (`:L558`) and
+  `test_extra_argument_is_a_usage_error` (`:L568`). At `ka-reader@be1d368`, `:L546` and `:L559` read
+  the same line. At `ka-reader@11eeec1`, `checks/tests/test_offline_page.sh:L327` and `:L332` read
+  `expect_status 2 || return 1`, inside the case that opens at `:L325`.
+  `git diff --stat 11eeec1 fc5b0ad -- checks/` prints nothing, so the pinned reading is also the
+  reading at the fold. The notices locator, `test_notices.sh:L264` at `ka-reader@06e4a34`, is not
+  this item's and is left as it stands. It is pinned, and it lands inside its named case, one line
+  after the case opens. That is why the entry's new sentence names only the read-only and
+  offline-page locators as `expect_status 2` lines. The known gap QC-70 records still stands:
+  `checks/offline-page.sh:L219-L220` ends its comparison pipeline with `|| true` at
+  `ka-reader@fc5b0ad`.
+
+  **Limits.** No ADR is written or restatused, so the index is unchanged. Re-pinning locators
+  involves no trade-off this product made, so none clears the three gates. No `QC` is added,
+  renumbered or reused. QC-70's *verified by* is the only body text edited. No product test ran:
+  nothing under `crates/`, `checks/` or `ka-reader-mac/` is changed by this fold. No definition
+  document has changed since the v103 fold: each last changed at `ka-reader@bffd5fe`, which precedes
+  it. Their status lines read as in the header, so the `Inputs read:` line stands.
+  `docs/trail/architecture/cycle-95.md` holds the answered companion whole. Nothing is left open, so
+  the companion is removed and `Status:` stays Settled.
