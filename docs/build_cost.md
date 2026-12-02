@@ -1,6 +1,6 @@
 # What building ka-reader cost
 
-ka-reader was built by KensaiApp's roles, each step a Claude Code run. From 2026-10-08 to 2026-11-25 that took **1,056 runs**, **26,549 model requests** and **$2,230.27** of Claude usage. One change, every walk it took counted, typically cost **$24.19**.
+ka-reader was built by KensaiApp's roles, each step a Claude Code run. From 2026-10-08 to 2026-12-02 that took **1,087 runs**, **27,313 model requests** and **$2,280.33** of Claude usage. One change, every walk it took counted, typically cost **$24.19**.
 
 Every figure below is what Claude Code reported for each request, never a price worked out from tokens. Runs on Codex, and interactive sessions, are not counted. How each figure is measured is at the end. A step is one of KensaiApp's skills; its [glossary](https://github.com/eyalgo/kensaiapp/blob/main/about/glossary.md) says what each one does. The figures start when telemetry was first received for this project; work done before 2026-10-08 is not in them.
 
@@ -8,17 +8,17 @@ Every figure below is what Claude Code reported for each request, never a price 
 
 | model · effort | runs | entry | peak, median | peak, max | requests/run | minutes/run | $/run | $ total | cache hit |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| claude-opus-5-5 · high | 287 | 24,279 | 156,462 | 412,632 | 35 | 6.2 | $3.00 | $860.97 | 96.6% |
+| claude-opus-5-5 · high | 296 | 24,390 | 156,284 | 412,632 | 36 | 6.3 | $2.98 | $881.33 | 96.6% |
 | claude-fable-5-1 · high | 83 | 27,127 | 195,093 | 497,602 | 16 | 9.3 | $7.69 | $638.21 | 90.5% |
-| claude-sonnet-5-5 · medium | 520 | 24,614 | 80,346 | 414,455 | 12 | 1.2 | $0.80 | $414.10 | 95.3% |
-| claude-opus-5-5 · medium | 91 | 26,436 | 129,802 | 215,747 | 26 | 3.8 | $1.95 | $177.24 | 96.2% |
-| claude-fable-5-1 · medium | 33 | 25,063 | 127,695 | 215,738 | 14 | 4.3 | $3.64 | $120.03 | 89.0% |
+| claude-sonnet-5-5 · medium | 532 | 24,693 | 80,154 | 458,543 | 12 | 1.2 | $0.80 | $428.03 | 95.3% |
+| claude-opus-5-5 · medium | 98 | 26,502 | 125,002 | 215,747 | 26 | 3.3 | $1.90 | $186.27 | 96.1% |
+| claude-fable-5-1 · medium | 35 | 25,063 | 126,694 | 215,738 | 14 | 4.6 | $3.62 | $126.74 | 89.0% |
 | claude-sonnet-5-5 · low | 27 | 23,815 | 52,432 | 60,867 | 9 | 0.7 | $0.27 | $7.23 | 89.2% |
 | claude-sonnet-5-5 · high | 5 | 24,773 | 171,146 | 200,253 | 25 | 5.3 | $1.29 | $6.46 | 94.7% |
 | claude-opus-5-5 · default | 4 | 24,530 | 98,991 | 105,172 | 14 | 1.5 | $1.10 | $4.41 | 90.4% |
 | qwen3-coder:30b · default | 2 | 6,180 | 34,854 | 41,847 | 40 | 3.3 | $0.77 | $1.54 | 96.9% |
 | claude-haiku-5-5 · low | 3 | 24,820 | 48,492 | 77,829 | 12 | 0.7 | $0.02 | $0.06 | 89.6% |
-| claude-haiku-5-5 · medium | 1 | 25,037 | 64,271 | 64,271 | 15 | 1.1 | $0.02 | $0.02 | 91.3% |
+| claude-haiku-5-5 · medium | 2 | 25,821 | 66,704 | 69,138 | 16 | 1.1 | $0.02 | $0.05 | 91.8% |
 
 ## Context: where each run starts and how large it grows
 
@@ -27,9 +27,9 @@ A run starts with its instructions and the files it is handed (*entry*). Each re
 ```mermaid
 xychart-beta
     title "Peak context per run, median, by step"
-    x-axis ["product-sdd", "companion-self-answer (SDD)", "implementation", "code-integrity", "specs", "shukuba-refine", "security", "design", "product-architecture", "companion-self-answer (architecture)", "audit", "content"]
-    y-axis "tokens" 0 --> 275524
-    bar [223113, 186182, 250477, 205962, 188726, 152876, 127695, 241364, 137023, 127994, 65626, 164856]
+    x-axis ["product-sdd", "companion-self-answer (SDD)", "implementation", "code-integrity", "specs", "security", "shukuba-refine", "design", "product-architecture", "companion-self-answer (architecture)", "audit", "content"]
+    y-axis "tokens" 0 --> 275000
+    bar [223113, 186182, 244278, 205029, 181599, 126694, 152876, 240882, 136047, 127842, 65172, 164856]
     line [250000, 250000, 250000, 250000, 250000, 250000, 250000, 250000, 250000, 250000, 250000, 250000]
 ```
 
@@ -37,20 +37,20 @@ xychart-beta
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | product-sdd | 42 | 27,403 | 223,113 | 497,602 | 17 | 16 | 11.0 | $8.65 | $363.18 | 90.5% |
 | companion-self-answer (SDD) | 41 | 27,124 | 186,182 | 342,688 | 8 | 16 | 8.4 | $6.71 | $275.03 | 90.6% |
-| development-implementation | 114 | 25,057 | 250,477 | 414,455 | 57 | 42 | 35.7 | $2.02 | $230.75 | 97.1% |
-| development-code-integrity | 50 | 25,076 | 205,962 | 367,577 | 17 | 49 | 53.3 | $4.29 | $214.45 | 97.1% |
-| development-specs | 50 | 23,766 | 188,726 | 268,531 | 3 | 50 | 9.7 | $3.53 | $176.71 | 97.2% |
-| shukuba-refine | 46 | 27,227 | 152,876 | 215,747 | 0 | 40 | 5.3 | $2.62 | $120.57 | 96.8% |
-| development-security | 33 | 25,063 | 127,695 | 215,738 | 0 | 14 | 4.3 | $3.64 | $120.03 | 89.0% |
-| development-design | 25 | 23,994 | 241,364 | 412,632 | 9 | 52 | 11.4 | $4.73 | $118.25 | 97.1% |
-| product-architecture | 51 | 24,734 | 137,023 | 229,117 | 0 | 33 | 4.6 | $2.21 | $112.80 | 96.3% |
-| companion-self-answer (architecture) | 49 | 24,803 | 127,994 | 212,966 | 0 | 28 | 3.9 | $2.12 | $103.92 | 95.8% |
-| development-audit | 201 | 24,197 | 65,626 | 113,290 | 0 | 11 | 1.1 | $0.37 | $73.51 | 88.9% |
+| development-implementation | 118 | 25,060 | 244,278 | 458,543 | 58 | 42 | 39.6 | $2.05 | $241.82 | 97.1% |
+| development-code-integrity | 52 | 25,077 | 205,029 | 367,577 | 17 | 49 | 53.3 | $4.25 | $220.95 | 97.1% |
+| development-specs | 53 | 23,766 | 181,599 | 268,531 | 3 | 50 | 9.6 | $3.45 | $182.82 | 97.2% |
+| development-security | 35 | 25,063 | 126,694 | 215,738 | 0 | 14 | 4.6 | $3.62 | $126.74 | 89.0% |
+| shukuba-refine | 48 | 27,230 | 152,876 | 215,747 | 0 | 40 | 5.3 | $2.60 | $124.90 | 96.8% |
+| development-design | 26 | 23,994 | 240,882 | 412,632 | 9 | 52 | 11.3 | $4.66 | $121.24 | 97.1% |
+| product-architecture | 52 | 24,734 | 136,047 | 229,117 | 0 | 33 | 4.5 | $2.20 | $114.40 | 96.3% |
+| companion-self-answer (architecture) | 50 | 24,803 | 127,842 | 212,966 | 0 | 28 | 3.9 | $2.11 | $105.32 | 95.8% |
+| development-audit | 207 | 24,198 | 65,172 | 113,290 | 0 | 11 | 1.1 | $0.36 | $75.53 | 88.8% |
 | development-content | 24 | 23,532 | 164,856 | 231,498 | 0 | 24 | 5.8 | $2.41 | $57.77 | 94.2% |
 | development-plan | 43 | 24,357 | 121,999 | 238,196 | 0 | 18 | 2.6 | $0.94 | $40.51 | 93.1% |
-| changelog-line | 32 | 23,898 | 80,062 | 97,394 | 0 | 16 | 1.7 | $0.98 | $31.39 | 92.5% |
-| tobiishi-seal | 49 | 27,172 | 94,418 | 128,325 | 0 | 11 | 1.2 | $0.51 | $24.95 | 89.7% |
-| tobiishi-open | 53 | 27,145 | 76,943 | 119,680 | 0 | 10 | 0.8 | $0.46 | $24.21 | 89.9% |
+| changelog-line | 34 | 23,900 | 79,383 | 97,394 | 0 | 16 | 1.7 | $0.97 | $32.98 | 92.4% |
+| tobiishi-open | 56 | 27,149 | 77,031 | 119,680 | 0 | 10 | 0.8 | $0.49 | $27.31 | 90.0% |
+| tobiishi-seal | 51 | 27,176 | 89,925 | 128,325 | 0 | 11 | 1.2 | $0.51 | $25.79 | 89.7% |
 | nemawashi-refine | 9 | 26,937 | 139,937 | 188,748 | 0 | 30 | 3.8 | $2.23 | $20.08 | 96.1% |
 | product-fdr | 6 | 26,132 | 149,530 | 292,176 | 1 | 32 | 4.1 | $2.70 | $16.21 | 96.5% |
 | companion-self-answer (FDR) | 4 | 24,302 | 171,854 | 226,502 | 0 | 29 | 3.8 | $2.46 | $9.84 | 95.3% |
@@ -61,6 +61,7 @@ xychart-beta
 | companion-self-answer (CONTENT) | 5 | 24,773 | 171,146 | 200,253 | 0 | 25 | 5.3 | $1.29 | $6.46 | 94.7% |
 | companion-self-answer (SRS) | 3 | 27,145 | 142,110 | 174,702 | 0 | 21 | 3.2 | $1.96 | $5.88 | 93.7% |
 | companion-self-answer (UXD) | 2 | 27,662 | 181,268 | 208,010 | 0 | 32 | 5.4 | $2.69 | $5.39 | 95.6% |
+| change-blind-review | 3 | 25,325 | 115,667 | 130,536 | 0 | 22 | 4.0 | $1.68 | $5.05 | 93.8% |
 | product-design | 2 | 27,966 | 145,682 | 173,872 | 0 | 40 | 4.9 | $2.34 | $4.68 | 96.8% |
 | product-uxd | 2 | 28,674 | 147,283 | 193,826 | 0 | 33 | 5.0 | $2.30 | $4.59 | 96.4% |
 | seeds-from-product-docs | 5 | 25,335 | 130,106 | 158,433 | 0 | 22 | 2.0 | $0.87 | $4.34 | 93.7% |
@@ -68,7 +69,6 @@ xychart-beta
 | companion-self-answer (PRD) | 3 | 27,148 | 113,497 | 118,937 | 0 | 17 | 1.9 | $1.33 | $3.98 | 93.1% |
 | readme-status | 12 | 22,789 | 56,790 | 97,581 | 0 | 9 | 0.6 | $0.32 | $3.86 | 87.7% |
 | product-card | 3 | 24,294 | 100,834 | 105,172 | 0 | 14 | 1.7 | $1.17 | $3.52 | 90.6% |
-| change-blind-review | 2 | 25,614 | 115,355 | 130,536 | 0 | 22 | 4.0 | $1.64 | $3.27 | 93.0% |
 | nemawashi-pick | 8 | 26,420 | 53,936 | 85,709 | 0 | 10 | 0.7 | $0.40 | $3.18 | 89.9% |
 | companion-self-answer (DESIGN) | 2 | 27,134 | 133,592 | 164,645 | 0 | 16 | 1.9 | $1.52 | $3.04 | 91.6% |
 | product-content | 5 | 25,738 | 92,645 | 133,811 | 0 | 14 | 1.3 | $0.56 | $2.81 | 91.7% |
@@ -78,16 +78,16 @@ xychart-beta
 | nemawashi-unpick | 1 | 25,929 | 89,288 | 89,288 | 0 | 11 | 0.7 | $0.89 | $0.89 | 89.4% |
 | seed-pick | 2 | 27,158 | 62,305 | 68,223 | 0 | 10 | 0.6 | $0.31 | $0.61 | 89.2% |
 | nemawashi-retire | 5 | 23,719 | 47,487 | 77,829 | 0 | 11 | 0.7 | $0.09 | $0.46 | 88.4% |
-| dependency-repair | 1 | 25,037 | 64,271 | 64,271 | 0 | 15 | 1.1 | $0.02 | $0.02 | 91.3% |
+| dependency-repair | 2 | 25,821 | 66,704 | 69,138 | 0 | 16 | 1.1 | $0.02 | $0.05 | 91.8% |
 
 ## Writing the product's documents
 
-Before any change, KensaiApp's definition roles write the product down, document by document. Each document's run parks what it cannot settle in a companion file of open questions, and a later run answers them and writes the document again. Writing the documents cost **$932.97** in all.
+Before any change, KensaiApp's definition roles write the product down, document by document. Each document's run parks what it cannot settle in a companion file of open questions, and a later run answers them and writes the document again. Writing the documents cost **$935.97** in all.
 
 | document | runs | writing | answering its questions | total |
 |---|--:|--:|--:|--:|
 | SDD | 83 | $363.18 | $275.03 | $638.21 |
-| architecture | 100 | $112.80 | $103.92 | $216.72 |
+| architecture | 102 | $114.40 | $105.32 | $219.72 |
 | FDR | 10 | $16.21 | $9.84 | $26.05 |
 | SRS | 7 | $6.91 | $5.88 | $12.80 |
 | PRD | 7 | $6.74 | $3.98 | $10.72 |
@@ -99,14 +99,14 @@ Before any change, KensaiApp's definition roles write the product down, document
 
 ## What a change costs
 
-42 changes were walked to their seal. A change typically cost **$24.19**, the highest $69.85, $1,203.95 in all. 16 of them halted and were resumed, so their cost spans more than one walk; each change is counted whole. 2 more were not sealed when the data ends, dropped or still being walked, and are left out.
+44 changes were walked to their seal. A change typically cost **$24.19**, the highest $69.85, $1,261.92 in all. 17 of them halted and were resumed, so their cost spans more than one walk; each change is counted whole. 2 more were not sealed when the data ends, dropped or still being walked, and are left out.
 
 ```mermaid
 xychart-beta
     title "Cost of each sealed change, in the order they were opened, USD"
-    x-axis ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42"]
+    x-axis ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"]
     y-axis "USD" 0 --> 76
-    bar [6.53, 11.42, 10.5, 15.38, 16.89, 17.56, 15.09, 26.3, 20.27, 17.68, 22.56, 13.18, 18.49, 16.09, 23.41, 16.05, 15.86, 49.74, 59.33, 50.96, 27.91, 39.34, 31.81, 45.97, 39.67, 32.61, 20.49, 35.15, 32.75, 24.96, 32.65, 22.83, 20.34, 21.29, 36.35, 46.32, 40.68, 22.62, 35.46, 69.85, 26.84, 54.77]
+    bar [6.53, 11.42, 10.5, 15.38, 16.89, 17.56, 15.09, 26.3, 20.27, 17.68, 22.56, 13.18, 18.49, 16.09, 23.41, 16.05, 15.86, 49.74, 59.33, 50.96, 27.91, 39.34, 31.81, 45.97, 39.67, 32.61, 20.49, 35.15, 32.75, 24.96, 32.65, 22.83, 20.34, 21.29, 36.35, 46.32, 40.68, 22.62, 35.46, 69.85, 26.84, 54.77, 36.1, 21.87]
 ```
 
 ## What a walk costs
@@ -115,10 +115,10 @@ A walk is one launch of a chain, and every run it started: *walk* carries a chan
 
 | chain | walks | median | highest | total |
 |---|--:|--:|--:|--:|
-| product | 50 | $17.23 | $67.08 | $918.09 |
-| walk | 46 | $20.30 | $59.33 | $892.42 |
+| walk | 51 | $20.24 | $59.33 | $931.11 |
+| product | 51 | $17.10 | $67.08 | $921.09 |
 | change | 31 | $10.26 | $26.30 | $332.50 |
-| (none) | 1 | $47.90 | $47.90 | $47.90 |
+| (none) | 1 | $56.27 | $56.27 | $56.27 |
 | build-idea | 15 | $0.85 | $4.99 | $26.06 |
 | development | 3 | $4.72 | $5.77 | $13.30 |
 
@@ -137,9 +137,9 @@ A walk is one launch of a chain, and every run it started: *walk* carries a chan
 ```mermaid
 xychart-beta
     title "Claude cost by week, USD"
-    x-axis ["2026-W41", "2026-W42", "2026-W43", "2026-W44", "2026-W45", "2026-W46", "2026-W47", "2026-W48"]
+    x-axis ["2026-W41", "2026-W42", "2026-W43", "2026-W44", "2026-W45", "2026-W46", "2026-W47", "2026-W48", "2026-W49"]
     y-axis "USD" 0 --> 807
-    bar [12.86, 298.2, 210.58, 131.38, 733.64, 503.94, 210.48, 129.19]
+    bar [12.86, 298.2, 210.58, 131.38, 733.64, 503.94, 210.48, 162.82, 16.43]
 ```
 
 ## How it was measured
@@ -151,4 +151,4 @@ xychart-beta
 - *Minutes* run from a run's first request to its last. A walk is every run sharing one `kensai.walk_id`.
 - A change is the walks of the walk, change and development chains from one walk that opens it and writes its spec to the next, in start order; a project walks one change at a time. A walk that only opened a change counts toward the change after it. A change counts once a walk sealed it.
 - A run started by a launcher arm rather than a skill, such as the self-answer of a document's open questions, is named by that arm and the document.
-- Generated 2026-11-25 from data up to 2026-11-25 03:03 UTC.
+- Generated 2026-12-02 from data up to 2026-12-02 01:27 UTC.
