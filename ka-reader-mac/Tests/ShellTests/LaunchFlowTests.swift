@@ -279,7 +279,8 @@ final class LaunchFlowTests: XCTestCase {
         }
         // The open-time Git read is delivered in its own time. It is awaited with the workbench, so it
         // cannot fulfil an expansion's expectation. It starts inside the workbench's delivery, after
-        // that delivery's hook, so only its own delivery can find `read_git` recorded here.
+        // that delivery's hook (`DeliveryRecordingReadRunner.run`, `LaunchFlow.presentWorkbench`),
+        // so only its own delivery can find `read_git` recorded here.
         let gitDelivered = expectation(description: "the open-time Git read was delivered")
         gitDelivered.assertForOverFulfill = false
         runner.onDelivery = {
