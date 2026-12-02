@@ -45,6 +45,6 @@ None.
   by name, with their locators pinned at `ka-reader@11eeec1`, or carry the names alone as § 10's
   map row for QC-70 already does (`docs/nfdr.md:L3906`).
 - **If a document has to be written:** none — a correction inside `nfdr.md`.
-- **Answer:** <the owner fills this in>
+- **Answer:** Correct both locators, and point them at the same lines they always meant. The two locators never marked where the cases open. They marked each case's `expect_status 2` assertion, and at the commit QC-70 was written, `:L546` and `:L559` were exactly right. They drifted once, in the suite's latest edit, which moved everything 15 lines down. So write `test_no_argument_is_a_usage_error` (`:L561`) and `test_extra_argument_is_a_usage_error` (`:L574`) at `ka-reader@11eeec1`, not the case-opening lines `:L558` and `:L568` this item suggests. Pin the offline-page case's `:L327` and `:L332` at the same commit too. They are its two `expect_status 2` lines, still true there, and just as unpinned. Then no locator in QC-70's *verified by* can drift silently again. Keep every case name. § 10's QC-70 row stays as it is, and no obligation changes. The reasoning is in `docs/trail/architecture/self_answer-100.md` (stand-in answer, not the owner's)
 
 **How it closes.** `product-architecture` folds it on its next run like any other item here.
