@@ -1,7 +1,6 @@
 import AppKit
-import Testing
-
 import Surfaces
+import Testing
 
 /// Layer 4: the tree's names stay whole when its listing changes. The real workbench holds the
 /// real tree in an 800 × 500 window, and no case calls `tile()` itself, because `tile()` is the
@@ -252,7 +251,9 @@ struct RootItemsViewNamesTests {
         let window = host(view)
         view.readGit = { $0(plan.git) }
         for path in plan.expands {
-            let row = (0..<root.outlineView.numberOfRows).first { root.entry(atRow: $0)?.path == path }
+            let row = (0..<root.outlineView.numberOfRows).first {
+                root.entry(atRow: $0)?.path == path
+            }
             if let row { root.outlineView.expandItem(root.outlineView.item(atRow: row)) }
         }
         // Open: the Git view is asked once, and what both surfaces show is what must stay.

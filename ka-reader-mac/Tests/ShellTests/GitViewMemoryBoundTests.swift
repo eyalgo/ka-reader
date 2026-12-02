@@ -54,7 +54,9 @@ struct GitViewMemoryBoundTests {
     /// The wire answer for a repository on `main` whose only changes are `files` untracked files.
     /// Built before the first reading, so it is not part of the rise.
     private static func answer(files: Int) -> Data {
-        let entries = (0..<files).map { #"{"category":"untracked","path":"\#(untrackedPath($0))"}"# }
+        let entries = (0..<files).map {
+            #"{"category":"untracked","path":"\#(untrackedPath($0))"}"#
+        }
         let head = #"{"state":"observed","kind":"root","branch":{"kind":"branch","name":"main"},"#
         let middle = #""repository_state":"normal","staged":[],"changed":["#
         return Data((head + middle + entries.joined(separator: ",") + "]}").utf8)
@@ -87,14 +89,15 @@ struct GitViewMemoryBoundTests {
         texts(in: view).filter { $0.identifier?.rawValue == "gitRowPath" }
             .sorted { $0.convert($0.bounds, to: nil).midY > $1.convert($1.bounds, to: nil).midY }
             .compactMap { path in
-            let letter = unsafe path.superview?.subviews.compactMap { $0 as? NSTextField }
-                .first { $0.identifier?.rawValue == "gitRowLetter" }
-            return letter.map { (path.stringValue, $0.stringValue) }
-        }
+                let letter = unsafe path.superview?.subviews.compactMap { $0 as? NSTextField }
+                    .first { $0.identifier?.rawValue == "gitRowLetter" }
+                return letter.map { (path.stringValue, $0.stringValue) }
+            }
     }
 
     private func scroll(_ view: NSView, toEnd: Bool) throws {
-        let scrollView = try #require(descendants(of: view).compactMap { $0 as? NSScrollView }.first)
+        let scrollView = try #require(
+            descendants(of: view).compactMap { $0 as? NSScrollView }.first)
         let document = try #require(scrollView.documentView)
         let end = document.frame.height - scrollView.contentView.bounds.height
         scrollView.contentView.scroll(to: NSPoint(x: 0, y: toEnd ? max(0, end) : 0))

@@ -1,7 +1,6 @@
 import AppKit
-import Testing
-
 import Surfaces
+import Testing
 
 /// The Git view realizes a list's rows only for the part of the list in view (CP-1335, CP-1336), and
 /// every row, its letter, selection, hover, tooltip and activation stay what the view always drew
@@ -87,7 +86,9 @@ struct GitRowListTests {
 
     private func path(of row: BarRowView) -> String? { field("gitRowPath", of: row)?.stringValue }
 
-    private func letter(of row: BarRowView) -> String? { field("gitRowLetter", of: row)?.stringValue }
+    private func letter(of row: BarRowView) -> String? {
+        field("gitRowLetter", of: row)?.stringValue
+    }
 
     private func realizedPaths(_ view: GitView) -> [String] {
         rowViews(view).compactMap { path(of: $0) }
@@ -127,9 +128,11 @@ struct GitRowListTests {
         #expect(!visible.isEmpty, "the view shows nothing")
         let frames = rowViews(view).map { $0.convert($0.bounds, to: document) }
         let lowest = try #require(frames.map(\.maxY).max())
-        #expect(lowest >= visible.maxY, "the rows stop at \(lowest), the view shows to \(visible.maxY)")
+        #expect(
+            lowest >= visible.maxY, "the rows stop at \(lowest), the view shows to \(visible.maxY)")
         for frame in frames {
-            #expect(frame.width == visible.width, "a row is \(frame.width) wide in \(visible.width)")
+            #expect(
+                frame.width == visible.width, "a row is \(frame.width) wide in \(visible.width)")
         }
     }
 
@@ -211,7 +214,8 @@ struct GitRowListTests {
     @Test func aSelectedRowKeepsItsSelectionWhenScrolledOutAndBack() throws {
         let fixture = makeFixture(showing: repository(changed: untracked(300)))
         let selected = untrackedPath(3)
-        try click(centre(of: try #require(rowView(selected, in: fixture.view)), in: fixture.view),
+        try click(
+            centre(of: try #require(rowView(selected, in: fixture.view)), in: fixture.view),
             in: fixture)
         #expect(fixture.view.barPaths() == [selected])
 
@@ -238,12 +242,14 @@ struct GitRowListTests {
     @Test func aRecycledRowCarriesNoStaleFlag() throws {
         let fixture = makeFixture(showing: repository(changed: untracked(300)))
         let selected = untrackedPath(3)
-        try click(centre(of: try #require(rowView(selected, in: fixture.view)), in: fixture.view),
+        try click(
+            centre(of: try #require(rowView(selected, in: fixture.view)), in: fixture.view),
             in: fixture)
         // The pointer rests on the middle of a row that is not the selected one, found by its path,
         // so no font or heading height of the machine decides which row it lands on.
         let hoveredPath = untrackedPath(8)
-        let pointer = centre(of: try #require(rowView(hoveredPath, in: fixture.view)), in: fixture.view)
+        let pointer = centre(
+            of: try #require(rowView(hoveredPath, in: fixture.view)), in: fixture.view)
         try PointerDelivery.move(to: pointer, in: fixture.view)
         #expect(fixture.view.hoverPaths() == [hoveredPath])
 
