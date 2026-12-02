@@ -277,12 +277,21 @@ final class LaunchFlowTests: XCTestCase {
         presenter.onPresent = { content in
             if content is WorkbenchView { delivered.fulfill() }
         }
+        // The open-time Git read is delivered in its own time. It is awaited with the workbench, so it
+        // cannot fulfil an expansion's expectation. It starts inside the workbench's delivery, after
+        // that delivery's hook (`DeliveryRecordingReadRunner.run`, `LaunchFlow.presentWorkbench`),
+        // so only its own delivery can find `read_git` recorded here.
+        let gitDelivered = expectation(description: "the open-time Git read was delivered")
+        gitDelivered.assertForOverFulfill = false
+        runner.onDelivery = {
+            if !bridge.ranOnMain("read_git").isEmpty { gitDelivered.fulfill() }
+        }
         let flow = LaunchFlow(
             panel: FakePanel(answers: [chosenFolder], log: log), bridge: bridge,
             glyphs: FakeGlyphSource(), presenter: presenter, reader: runner, terminate: {})
 
         flow.run()
-        await fulfillment(of: [delivered], timeout: 10)
+        await fulfillment(of: [delivered, gitDelivered], timeout: 10)
 
         let root = try workbench(in: presenter).rootItemsView
         let docsDelivered = expectation(description: "docs was delivered")
